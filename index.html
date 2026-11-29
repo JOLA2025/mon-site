@@ -9,18 +9,21 @@
 <body class="login-body">
   <div class="login-card">
     <div class="login-header">
-      <img src="images/logo-soluged.png" alt="Logo SOLUGED">
+      <img src="images/logo-soluged.png" alt="Logo SOLUGED" onerror="this.style.display='none'">
       <h2>Connexion à SOLUGED</h2>
       <p>Banque des États de l'Afrique Centrale (DAQSO)</p>
     </div>
-    <form onsubmit="handleLogin(event)">
+
+    <div id="loginError" class="alert alert-danger" style="display:none;"></div>
+
+    <form id="loginForm" autocomplete="off">
       <div class="form-group">
         <label for="email">Adresse e-mail institutionnelle</label>
         <input type="email" id="email" class="form-control" value="archiviste@beac.int" required>
       </div>
       <div class="form-group">
         <label for="password">Mot de passe</label>
-        <input type="password" id="password" class="form-control" value="********" required>
+        <input type="password" id="password" class="form-control" placeholder="Votre code d'accès" required>
       </div>
       <div class="form-group">
         <label for="role">Profil d'habilitation (RBAC)</label>
@@ -32,7 +35,69 @@
       </div>
       <button type="submit" class="btn btn-primary" style="width:100%; margin-top:8px;">S'authentifier</button>
     </form>
+
+    <div class="demo-box">
+      <strong>Comptes de démonstration :</strong><br>
+      • Administrateur : <code>admin@beac.int</code><br>
+      • Économiste-Archiviste : <code>archiviste@beac.int</code><br>
+      • Économiste-Consultant : <code>consultant@beac.int</code><br>
+      Code d'accès : <code>BEAC2026</code>
+    </div>
   </div>
-  <script src="js/app.js"></script>
+
+  <script>
+    // Comptes habilités (version statique, sans serveur PHP/MySQL)
+    var COMPTES = {
+      "admin@beac.int":      { nom: "Administrateur DAQSO",              role: "administrateur",        matricule: "BEAC-ADM-001" },
+      "archiviste@beac.int": { nom: "Économiste Archiviste Libreville",  role: "economiste_archiviste", matricule: "BEAC-ARC-002" },
+      "consultant@beac.int": { nom: "Économiste Consultant CEMAC",       role: "economiste_consultant", matricule: "BEAC-CON-003" }
+    };
+    var CODE_ACCES = "BEAC2026";
+
+    function afficherErreur(message) {
+      var box = document.getElementById("loginError");
+      box.textContent = message;
+      box.style.display = "block";
+    }
+
+    function handleLogin(event) {
+      event.preventDefault();
+
+      var email = document.getElementById("email").value.trim().toLowerCase();
+      var motDePasse = document.getElementById("password").value;
+      var roleChoisi = document.getElementById("role").value;
+      var compte = COMPTES[email];
+
+      if (!compte || motDePasse !== CODE_ACCES) {
+        afficherErreur("Identification refusée : e-mail inconnu ou code d'accès incorrect.");
+        return;
+      }
+      if (compte.role !== roleChoisi) {
+        afficherErreur("Le profil sélectionné ne correspond pas à ce compte. Choisissez le profil : " + compte.role + ".");
+        return;
+      }
+
+      try {
+        sessionStorage.setItem("soluged_user", JSON.stringify({
+          email: email,
+          nom: compte.nom,
+          role: compte.role,
+          matricule: compte.matricule
+        }));
+      } catch (e) {
+        // Stockage indisponible : on continue quand même vers le tableau de bord
+      }
+
+      window.location.href = "html/dashboard.html";
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", handleLogin);
+
+    // Sélectionne automatiquement le profil correspondant à l'e-mail saisi
+    document.getElementById("email").addEventListener("input", function () {
+      var compte = COMPTES[this.value.trim().toLowerCase()];
+      if (compte) { document.getElementById("role").value = compte.role; }
+    });
+  </script>
 </body>
 </html>
