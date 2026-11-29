@@ -4,12 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SOLUGED — Authentification BEAC</title>
-  <link rel="stylesheet" href="style_css/style.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body class="login-body">
   <div class="login-card">
     <div class="login-header">
-      <img src="images/logo-soluged.png" alt="Logo SOLUGED" onerror="this.style.display='none'">
       <h2>Connexion à SOLUGED</h2>
       <p>Banque des États de l'Afrique Centrale (DAQSO)</p>
     </div>
@@ -78,6 +77,7 @@
       }
 
       try {
+        sessionStorage.setItem("soluged_login_pending", "1");
         sessionStorage.setItem("soluged_user", JSON.stringify({
           email: email,
           nom: compte.nom,
@@ -88,7 +88,7 @@
         // Stockage indisponible : on continue quand même vers le tableau de bord
       }
 
-      window.location.href = "html/dashboard.html";
+      window.location.href = "dashboard.html";
     }
 
     document.getElementById("loginForm").addEventListener("submit", handleLogin);

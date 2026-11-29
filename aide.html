@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOLUGED — Guide d'utilisation & Démonstration Vidéo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="aide" data-roles="administrateur,economiste_archiviste,economiste_consultant">
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div>
+          <h2>SOLUGED</h2>
+          <span>BEAC • DAQSO Libreville</span>
+        </div>
+      </div>
+      <ul class="nav-menu">
+        <li data-menu-roles="administrateur,economiste_archiviste,economiste_consultant"><a href="dashboard.html">Tableau de bord</a></li>
+        <li data-menu-roles="administrateur,economiste_archiviste"><a href="televerser.html">Téléverser un document</a></li>
+        <li data-menu-roles="administrateur,economiste_archiviste,economiste_consultant"><a href="recherche.html">Recherche Tri-Axe</a></li>
+        <li data-menu-roles="administrateur"><a href="audit.html">Utilisateurs & Audit</a></li>
+        <li data-menu-roles="administrateur,economiste_archiviste,economiste_consultant"><a href="aide.html" class="active">Guide & Vidéos</a></li>
+        <li><a href="index.html" id="logoutLink">Déconnexion</a></li>
+      </ul>
+      <div class="sidebar-footer">
+        Classification Tri-Axe CEMAC<br>Année • Thème • Pays
+      </div>
+    </aside>
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-title">Guide d'utilisation & Démonstration Vidéo</div>
+        <div class="user-pill">
+          <div>
+            <strong id="headerUserName">Agent BEAC</strong><br>
+            <span class="role-badge" id="headerUserRole">—</span>
+          </div>
+          <span class="avatar" id="headerAvatar">A</span>
+        </div>
+      </header>
+      <main class="container">
+        <div class="card">
+          <div class="card-header"><h3>Prise en main de SOLUGED</h3></div>
+          <ol class="guide-list">
+            <li><strong>Tableau de bord</strong> : vue d'ensemble des documents archivés et des traces d'audit.</li>
+            <li><strong>Téléverser un document</strong> (Administrateur, Économiste-Archiviste) : indexez un fichier selon les trois axes Année, Thème et Pays.</li>
+            <li><strong>Recherche Tri-Axe</strong> : filtrez par mot-clé, année, rubrique ou pays. Les actions disponibles dépendent de votre profil.</li>
+            <li><strong>Utilisateurs & Audit</strong> (Administrateur) : habilitations et journal des actions.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>Tutoriel vidéo</h3></div>
+          <div class="video-wrapper">
+            <video controls poster="IMAGE1.png">
+              <source src="demo-soluged.mp4" type="video/mp4">
+              Vidéo non disponible. Ajoutez un fichier <strong>demo-soluged.mp4</strong> à côté de cette page pour l'afficher.
+            </video>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

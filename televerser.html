@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOLUGED — Téléverser et classifier un document</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="televerser" data-roles="administrateur,economiste_archiviste">
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div>
+          <h2>SOLUGED</h2>
+          <span>BEAC • DAQSO Libreville</span>
+        </div>
+      </div>
+      <ul class="nav-menu">
+        <li data-menu-roles="administrateur,economiste_archiviste,economiste_consultant"><a href="dashboard.html">Tableau de bord</a></li>
+        <li data-menu-roles="administrateur,economiste_archiviste"><a href="televerser.html" class="active">Téléverser un document</a></li>
+        <li data-menu-roles="administrateur,economiste_archiviste,economiste_consultant"><a href="recherche.html">Recherche Tri-Axe</a></li>
+        <li data-menu-roles="administrateur"><a href="audit.html">Utilisateurs & Audit</a></li>
+        <li data-menu-roles="administrateur,economiste_archiviste,economiste_consultant"><a href="aide.html">Guide & Vidéos</a></li>
+        <li><a href="index.html" id="logoutLink">Déconnexion</a></li>
+      </ul>
+      <div class="sidebar-footer">
+        Classification Tri-Axe CEMAC<br>Année • Thème • Pays
+      </div>
+    </aside>
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-title">Téléverser et classifier un document</div>
+        <div class="user-pill">
+          <div>
+            <strong id="headerUserName">Agent BEAC</strong><br>
+            <span class="role-badge" id="headerUserRole">—</span>
+          </div>
+          <span class="avatar" id="headerAvatar">A</span>
+        </div>
+      </header>
+      <main class="container">
+        <div class="card">
+          <div class="card-header"><h3>Indexation Tri-Axe (Année • Thème • Pays)</h3></div>
+          <div id="uploadAlert" class="alert alert-success"></div>
+          <form id="uploadForm" onsubmit="handleUpload(event)">
+            <div class="form-group">
+              <label for="docTitre">Intitulé / Titre du document *</label>
+              <input type="text" id="docTitre" class="form-control" placeholder="Ex : Rapport annuel de stabilité financière CEMAC" required>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="docAnnee">Axe 1 : Année *</label>
+                <select id="docAnnee" class="form-control" required>
+                  <option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="docRubrique">Axe 2 : Rubrique / Thème *</label>
+                <select id="docRubrique" class="form-control" required>
+                  <option value="Économie et Finances">Économie et Finances</option>
+                  <option value="Politique Monétaire">Politique Monétaire</option>
+                  <option value="Audit et Qualité (DAQSO)">Audit et Qualité (DAQSO)</option>
+                  <option value="Statistiques et Études">Statistiques et Études</option>
+                  <option value="Supervision Bancaire">Supervision Bancaire</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="docPays">Axe 3 : Pays CEMAC *</label>
+                <select id="docPays" class="form-control" required>
+                  <option value="GABON">GABON</option>
+                  <option value="CAMEROUN">CAMEROUN</option>
+                  <option value="CONGO">CONGO</option>
+                  <option value="GUINEE_EQUATORIALE">GUINÉE ÉQUATORIALE</option>
+                  <option value="REPUBLIQUE_CENTRAFRICAINE">RÉPUBLIQUE CENTRAFRICAINE</option>
+                  <option value="TCHAD">TCHAD</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="docFile">Fichier numérique (Format PDF recommandé) *</label>
+              <input type="file" id="docFile" class="form-control" accept=".pdf,.doc,.docx" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Enregistrer et Journaliser le document</button>
+          </form>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOLUGED — Recherche Multicritère et Consultation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="recherche" data-roles="administrateur,economiste_archiviste,economiste_consultant">
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div>
+          <h2>SOLUGED</h2>
+          <span>BEAC • DAQSO Libreville</span>
+        </div>
+      </div>
+      <ul class="nav-menu">
+        <li data-menu-roles="administrateur,economiste_archiviste,economiste_consultant"><a href="dashboard.html">Tableau de bord</a></li>
+        <li data-menu-roles="administrateur,economiste_archiviste"><a href="televerser.html">Téléverser un document</a></li>
+        <li data-menu-roles="administrateur,economiste_archiviste,economiste_consultant"><a href="recherche.html" class="active">Recherche Tri-Axe</a></li>
+        <li data-menu-roles="administrateur"><a href="audit.html">Utilisateurs & Audit</a></li>
+        <li data-menu-roles="administrateur,economiste_archiviste,economiste_consultant"><a href="aide.html">Guide & Vidéos</a></li>
+        <li><a href="index.html" id="logoutLink">Déconnexion</a></li>
+      </ul>
+      <div class="sidebar-footer">
+        Classification Tri-Axe CEMAC<br>Année • Thème • Pays
+      </div>
+    </aside>
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-title">Recherche Multicritère et Consultation</div>
+        <div class="user-pill">
+          <div>
+            <strong id="headerUserName">Agent BEAC</strong><br>
+            <span class="role-badge" id="headerUserRole">—</span>
+          </div>
+          <span class="avatar" id="headerAvatar">A</span>
+        </div>
+      </header>
+      <main class="container">
+        <div class="card">
+          <div class="card-header"><h3>Filtres de recherche Tri-Axe</h3></div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="filterTitre">Mot-clé dans le titre</label>
+              <input type="text" id="filterTitre" class="form-control" placeholder="Rechercher un titre..." onkeyup="renderSearchResults()">
+            </div>
+            <div class="form-group">
+              <label for="filterAnnee">Année</label>
+              <select id="filterAnnee" class="form-control" onchange="renderSearchResults()">
+                <option value="">Toutes les années</option><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="filterRubrique">Rubrique / Thème</label>
+              <select id="filterRubrique" class="form-control" onchange="renderSearchResults()">
+                <option value="">Toutes les rubriques</option>
+                  <option value="Économie et Finances">Économie et Finances</option>
+                  <option value="Politique Monétaire">Politique Monétaire</option>
+                  <option value="Audit et Qualité (DAQSO)">Audit et Qualité (DAQSO)</option>
+                  <option value="Statistiques et Études">Statistiques et Études</option>
+                  <option value="Supervision Bancaire">Supervision Bancaire</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="filterPays">Pays CEMAC</label>
+              <select id="filterPays" class="form-control" onchange="renderSearchResults()">
+                <option value="">Tous les pays</option>
+                  <option value="GABON">GABON</option>
+                  <option value="CAMEROUN">CAMEROUN</option>
+                  <option value="CONGO">CONGO</option>
+                  <option value="GUINEE_EQUATORIALE">GUINÉE ÉQUATORIALE</option>
+                  <option value="REPUBLIQUE_CENTRAFRICAINE">RÉPUBLIQUE CENTRAFRICAINE</option>
+                  <option value="TCHAD">TCHAD</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>Résultats documentaires</h3></div>
+          <div class="table-responsive">
+            <table>
+              <thead><tr><th>Document</th><th>Année</th><th>Thème</th><th>Pays</th><th>Date d'ajout</th><th>Action</th></tr></thead>
+              <tbody id="searchResultsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
