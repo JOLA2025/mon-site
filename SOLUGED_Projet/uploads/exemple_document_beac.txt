@@ -1,0 +1,1 @@
+Ceci est un fichier d'exemple stocké dans uploads/ pour tester le téléchargement dans SOLUGED.
